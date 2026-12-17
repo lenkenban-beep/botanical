@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>博物手稿图鉴 · AI 漫剧与古风奇幻短剧世界观、美术色卡与服化道一致性手册</title>
+<meta name="description" content="以博物图鉴标本档案体系拆解2026 AI漫剧与古风奇幻短剧的视觉资产工程：世界观地理架构、六大主流美术色卡规范、三视图定妆标准、跨80集服化道零穿帮工作流，内置世界观与服化道设定卡生成器。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="博物手稿图鉴 · AI 漫剧世界观与服化道一致性全案">
+<meta property="og:description" content="告别角色换衣变脸、场景色温失控：完整美术资产建档规范＋色卡对比表＋互动设定卡生成器。">
+<meta property="og:image" content="images/hero.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --linen:#f4f0e6;--card:#faf7f0;--pine:#1b3a2d;--pine-soft:#2c5744;
+    --wax:#a74230;--ochre:#b8863b;--ink:#232924;--muted:#5e655e;--border:#cfc5b2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(circle at 12% 10%,rgba(27,58,45,.05),transparent 42%),
+      radial-gradient(circle at 88% 85%,rgba(167,66,48,.05),transparent 40%),
+      var(--linen);
+    color:var(--ink);font-family:'Noto Sans SC',system-ui,sans-serif;line-height:1.86;
+  }
+  .frame-page{
+    max-width:1240px;margin:22px auto;padding:0 18px 54px;
+    display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;align-items:start;
+  }
+
+  /* Sticky Left Herbarium Index Rail */
+  .ledger-rail{
+    position:sticky;top:20px;background:var(--card);
+    border:1.5px solid var(--pine);padding:20px 18px;
+    box-shadow:6px 6px 0 rgba(27,58,45,.12);
+  }
+  .rail-seal{
+    display:inline-block;background:var(--wax);color:#fff8f0;
+    font-family:'Cormorant Garamond',serif;font-weight:700;font-size:12px;letter-spacing:2px;
+    padding:3px 10px;margin-bottom:10px;
+  }
+  .rail-title{
+    font-family:'Noto Serif SC',serif;font-size:1.15rem;font-weight:900;color:var(--pine);
+    line-height:1.4;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);
+  }
+  .rail-desc{font-size:12.6px;color:var(--muted);margin-bottom:14px;}
+  .rail-nav{list-style:none;display:grid;gap:6px;margin-bottom:16px;}
+  .rail-nav a{
+    display:flex;justify-content:space-between;align-items:center;
+    text-decoration:none;color:var(--ink);font-size:13.2px;padding:6px 8px;
+    border:1px solid transparent;transition:.15s;
+  }
+  .rail-nav a:hover{border-color:var(--pine);background:#edf2ee;color:var(--pine);font-weight:700;}
+  .rail-nav span{font-family:'Cormorant Garamond',serif;color:var(--wax);font-weight:700;}
+  .rail-meta{
+    border-top:1px dashed var(--border);padding-top:12px;font-size:12px;color:var(--muted);
+  }
+
+  /* Main Archival Plates */
+  .plate{
+    background:var(--card);border:1.5px solid var(--border);
+    padding:30px 30px;margin-bottom:26px;position:relative;
+  }
+  .plate::before,.plate::after{
+    content:'';position:absolute;width:14px;height:14px;border-color:var(--pine);border-style:solid;
+  }
+  .plate::before{top:8px;left:8px;border-width:2px 0 0 2px;}
+  .plate::after{bottom:8px;right:8px;border-width:0 2px 2px 0;}
+
+  .plate-kicker{
+    font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;color:var(--wax);margin-bottom:6px;
+  }
+  h1{
+    font-family:'Noto Serif SC',serif;font-size:clamp(1.68rem,3.1vw,2.35rem);
+    color:var(--pine);line-height:1.3;margin-bottom:14px;
+  }
+  h2{
+    font-family:'Noto Serif SC',serif;font-size:1.35rem;color:var(--pine);
+    margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);
+  }
+  h3{font-family:'Noto Serif SC',serif;font-size:1.05rem;color:var(--pine);margin:14px 0 6px;}
+  p{font-size:14.8px;margin-bottom:12px;}
+  a.ink-link{color:var(--wax);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+
+  .specimen-fig{
+    margin:18px 0;padding:12px;background:#efeae0;border:1px solid var(--border);
+  }
+  .specimen-fig img{width:100%;height:auto;display:block;border:1px solid #c3b8a2;}
+  .specimen-fig figcaption{
+    margin-top:9px;font-size:13.2px;color:#4f564f;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+
+  .swatch-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0;}
+  .swatch{border:1px solid var(--border);background:#fff;padding:10px;}
+  .swatch-chip{height:44px;margin-bottom:8px;border:1px solid rgba(0,0,0,.08);}
+  .swatch strong{display:block;font-size:13px;color:var(--pine);}
+  .swatch small{font-size:11.5px;color:var(--muted);}
+
+  /* Interactive Bible Generator */
+  .gen-box{
+    background:#eef3ee;border:1.5px solid var(--pine);padding:24px;margin-bottom:26px;
+  }
+  .gen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0;}
+  .fld label{display:block;font-size:13px;font-weight:700;color:var(--pine);margin-bottom:5px;}
+  .fld select,.fld input{
+    width:100%;padding:9px 11px;border:1px solid var(--pine-soft);background:#fff;
+    font-size:13.8px;color:var(--ink);
+  }
+  .bible-card{
+    background:#fffdf8;border:1px solid var(--border);padding:16px;
+    font-family:ui-monospace,Consolas,monospace;font-size:12.8px;line-height:1.72;
+    white-space:pre-wrap;color:#213328;margin-top:12px;
+  }
+  .btn-wax{
+    background:var(--wax);color:#fff;border:none;padding:8px 16px;font-size:13px;
+    font-weight:700;cursor:pointer;margin-top:10px;
+  }
+  .btn-wax:hover{background:var(--pine);}
+
+  .tbl-wrap{container-type:inline-size;margin:14px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13.6px;background:#fff;}
+  th,td{padding:10px 12px;border:1px solid var(--border);text-align:left;vertical-align:top;}
+  th{background:var(--pine);color:#f4f0e6;}
+  tr:nth-child(even) td{background:#f7f4ec;}
+  @container (max-width:620px){
+    table,thead,tbody,tr,td{display:block;width:100%;}
+    thead{display:none;}
+    tr{margin-bottom:12px;border:1px solid var(--border);}
+    td{border:none;border-bottom:1px solid #e5dfd1;display:flex;justify-content:space-between;gap:12px;}
+    td::before{content:attr(data-label);font-weight:700;color:var(--pine);flex:0 0 92px;}
+  }
+
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  .note-box{
+    background:#f2eee4;border-left:4px solid var(--pine);padding:15px 16px;
+  }
+  .note-box.wax{border-left-color:var(--wax);}
+  .note-box p{font-size:13.8px;color:#444b45;margin-bottom:0;}
+
+  details.qa{border-bottom:1px solid var(--border);padding:12px 0;}
+  details.qa summary{cursor:pointer;font-weight:700;color:var(--pine);font-size:14.6px;}
+  details.qa p{margin-top:8px;margin-bottom:0;font-size:14px;color:#4a524b;}
+
+  footer{
+    max-width:1240px;margin:0 auto;padding:22px 18px 40px;
+    border-top:2px solid var(--pine);text-align:center;font-size:13px;color:var(--muted);
+  }
+  @media(max-width:920px){
+    .frame-page{grid-template-columns:1fr;}
+    .ledger-rail{position:static;}
+    .swatch-row{grid-template-columns:repeat(2,1fr);}
+    .grid-2,.gen-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="frame-page">
+  <aside class="ledger-rail" aria-label="档案目录">
+    <span class="rail-seal">PLATE ARCHIVE · 2026</span>
+    <div class="rail-title">博物手稿图鉴<br>AI 漫剧美术资产库</div>
+    <p class="rail-desc">面向 AI 漫剧、古风仙侠与幻想短剧主美的标准化世界观与服化道标本手册。</p>
+    <ul class="rail-nav">
+      <li><a href="#p-intro">卷首 · 资产建档原则 <span>I</span></a></li>
+      <li><a href="#p-gen">交互 · 设定卡生成器 <span>II</span></a></li>
+      <li><a href="#p-color">图版 · 六大题材色卡 <span>III</span></a></li>
+      <li><a href="#p-costume">图版 · 服化道锁死法 <span>IV</span></a></li>
+      <li><a href="#p-world">图版 · 场景与渠道核验 <span>V</span></a></li>
+      <li><a href="#p-faq">附录 · 主美实操八问 <span>VI</span></a></li>
+    </ul>
+    <div class="rail-meta">
+      <div>归档编号：HB-2026-1217</div>
+      <div>适用模型：FLUX.1 / Midjourney / 即梦 / ComfyUI</div>
+    </div>
+  </aside>
+
+  <main>
+    <article class="plate" id="p-intro">
+      <div class="plate-kicker">PLATE I · VISUAL BIBLE ARCHITECTURE</div>
+      <h1>AI 漫剧与古风奇幻短剧世界观设定、美术色卡与服化道一致性图鉴</h1>
+      <p>一部 60 集的 AI 漫剧或奇幻短剧，观众弃剧最常见的原因并不是剧情老套，而是第 3 集女主还穿着青黛暗纹罗裙、到了第 7 集领口刺绣和发簪全换了，宗门大殿在白天像唐风木构、到了夜晚却变成哥特石堡。想让 AI 生成具备“连续剧级美术统一感”，开拍前必须像博物学家归档标本一样，建立可复用的<strong>视觉圣经（Visual Bible）</strong>。</p>
+      <figure class="specimen-fig">
+        <img src="images/hero.jpg" alt="博物学亚麻纸面上的压花蕨叶、黄铜卡尺、松绿与陶红水彩色卡、传统织锦布料小样与建筑透视手稿" width="1280" height="720" fetchpriority="high" decoding="async">
+        <figcaption>
+          <span><strong>图版 I · 美术资产台面标本：</strong>色卡、织物纹理与建筑比例线稿缺一不可。</span>
+          <span>SPECIMEN NO. 01-A</span>
+        </figcaption>
+      </figure>
+      <div class="swatch-row">
+        <div class="swatch"><div class="swatch-chip" style="background:#1b3a2d;"></div><strong>松烟深绿 #1B3A2D</strong><small>正派宗门 / 山林主基调</small></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#a74230;"></div><strong>朱砂陶红 #A74230</strong><small>情绪高潮 / 阵法警示色</small></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#b8863b;"></div><strong>鎏金赭黄 #B8863B</strong><small>皇权礼器 / 器物金属点缀</small></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#d9d0be;"></div><strong>宣纸素麻 #D9D0BE</strong><small>留白呼吸 / 柔和天光基底</small></div>
+      </div>
+    </article>
+
+    <!-- Interactive Generator -->
+    <section class="gen-box" id="p-gen">
+      <div class="plate-kicker" style="color:var(--pine);">PLATE II · INTERACTIVE ART BIBLE GENERATOR</div>
+      <h2 style="border-color:#b4c7b8;">🌿 互动工具：AI 漫剧世界观与角色服化道设定卡生成器</h2>
+      <p style="font-size:14px;color:#3c4d41;">选择故事世界观、主角色阶与核心光线氛围，一键生成可直接写入团队文档与 FLUX / Midjourney 提示词前缀的<strong>「锁死型美术资产词条」</strong>：</p>
+      <div class="gen-grid">
+        <div class="fld">
+          <label for="g-world">世界观时代与架构</label>
+          <select id="g-world">
+            <option value="xianxia">东方新国风仙侠（云海木构 / 青绿水墨）</option>
+            <option value="wuxia">晚明暗黑武侠（细雨客栈 / 铁锈朱砂）</option>
+            <option value="cyber">东方赛博悬疑（霓虹城寨 / 潮湿青橙）</option>
+            <option value="gothic">维多利亚蒸汽奇幻（黄铜齿轮 / 琥珀浓雾）</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="g-role">角色身份与织物材质</label>
+          <select id="g-role">
+            <option value="lead_f">清冷女剑修（月白暗纹真丝 + 银丝束袖）</option>
+            <option value="lead_m">腹黑世子/掌门（玄黑织锦 + 暗金云纹护肩）</option>
+            <option value="villain">妖冶反派祭司（深绛红薄纱 + 青铜骨饰）</option>
+            <option value="detective">末世/悬疑主角（做旧炭灰风衣 + 黄铜怀表）</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="g-style">画面渲染技法</label>
+          <select id="g-style">
+            <option value="donghua">2.5D 精品国漫厚涂（细腻线稿 + 体积光）</option>
+            <option value="cel">日式赛璐璐平涂（锐利赛璐璐阴影）</option>
+            <option value="ink">新中式岩彩水墨（矿物颗粒 + 金箔点缀）</option>
+            <option value="film">电影实拍质感（35mm 胶片肤质）</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="g-name">角色档案代号（自定义）</label>
+          <input id="g-name" type="text" value="林清砚 · PROTAGONIST_01" maxlength="32">
+        </div>
+      </div>
+      <div id="bible-out" class="bible-card"></div>
+      <button type="button" class="btn-wax" id="copy-bible">📋 一键复制设定卡与英文锁死前缀</button>
+    </section>
+
+    <!-- Plate III -->
+    <section class="plate" id="p-color">
+      <div class="plate-kicker">PLATE III · CHROMATIC PALETTE STANDARDS</div>
+      <h2>三、六大主流 AI 漫剧题材色卡规范与 60-30-10 配比表</h2>
+      <p>绝大多数 AI 画面显得“杂乱刺眼”，是因为提示词里没有限制色彩数量，模型自动把红黄蓝绿全塞进一帧。采用经典 <strong>60% 主环境色 + 30% 角色服装色 + 10% 情绪强调色</strong>，哪怕 5 名分镜师并行抽卡，成片拼在一起也像同一部院线动画：</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>视觉赛道</th>
+              <th>60% 环境基调</th>
+              <th>30% 角色主色</th>
+              <th>10% 冲突点缀</th>
+              <th>推荐布光关键词</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="视觉赛道"><strong>国风仙侠漫剧</strong></td>
+              <td data-label="60% 环境基调">云雾青灰 / 松烟绿</td>
+              <td data-label="30% 角色主色">月白 / 墨青 / 浅黛</td>
+              <td data-label="10% 冲突点缀">朱砂红 / 灵气鎏金</td>
+              <td data-label="布光关键词">volumetric morning mist, soft rim light</td>
+            </tr>
+            <tr>
+              <td data-label="视觉赛道"><strong>权谋宫斗古装</strong></td>
+              <td data-label="60% 环境基调">檀木深棕 / 暖灰石</td>
+              <td data-label="30% 角色主色">绛紫 / 藏蓝 / 杏黄</td>
+              <td data-label="10% 冲突点缀">烛火琥珀 / 翡翠碧</td>
+              <td data-label="布光关键词">warm candlelight chiaroscuro, silk sheen</td>
+            </tr>
+            <tr>
+              <td data-label="视觉赛道"><strong>都市悬疑甜虐</strong></td>
+              <td data-label="60% 环境基调">冷钢蓝 / 暮色炭灰</td>
+              <td data-label="30% 角色主色">驼色大衣 / 象牙白</td>
+              <td data-label="10% 冲突点缀">车灯绯红 / 暖街灯</td>
+              <td data-label="布光关键词">teal and amber contrast, rainy reflections</td>
+            </tr>
+            <tr>
+              <td data-label="视觉赛道"><strong>末日异能爽漫</strong></td>
+              <td data-label="60% 环境基调">废土铁锈 / 阴霾灰</td>
+              <td data-label="30% 角色主色">机能黑 / 军绿战术</td>
+              <td data-label="10% 冲突点缀">警示橙 / 反应堆青</td>
+              <td data-label="布光关键词">harsh overcast top light, dusty god rays</td>
+            </tr>
+            <tr>
+              <td data-label="视觉赛道"><strong>欧美奇幻吸血鬼</strong></td>
+              <td data-label="60% 环境基调">午夜靛蓝 / 古堡石</td>
+              <td data-label="30% 角色主色">天鹅绒黑 / 银灰蕾丝</td>
+              <td data-label="10% 冲突点缀">酒红 / 月光冷银</td>
+              <td data-label="布光关键词">moonlit gothic silhouette, dramatic backlight</td>
+            </tr>
+            <tr>
+              <td data-label="视觉赛道"><strong>青春校园治愈番</strong></td>
+              <td data-label="60% 环境基调">晴空天蓝 / 奶油白</td>
+              <td data-label="30% 角色主色">海军蓝 / 浅卡其</td>
+              <td data-label="10% 冲突点缀">夕阳珊瑚粉 / 柠檬黄</td>
+              <td data-label="布光关键词">golden hour lens flare, airy watercolor sky</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Plate IV -->
+    <section class="plate" id="p-costume">
+      <div class="plate-kicker">PLATE IV · COSTUME &amp; PROP CONTINUITY</div>
+      <h2>四、跨 80 集服化道零穿帮：三视图、织物锚点与道具标本法</h2>
+      <p>很多新手只给角色锁了脸（Face Swap / PuLID），却忘了锁<strong>领口形制、腰带玉佩、武器轮廓和发型刘海走向</strong>。观众看短剧时，大脑识别角色 40% 靠五官、60% 靠剪影和标志性配饰！</p>
+      <figure class="specimen-fig">
+        <img src="images/feature.jpg" alt="放大视角下的水彩色卡、绣花织锦面料小样与建筑拱门结构透视草图" width="960" height="540" loading="lazy" decoding="async">
+        <figcaption>
+          <span><strong>图版 IV · 面料纹理与建筑透视锁定：</strong>把抽象的“好看古装”改写为具体织物、纹样与建筑结构词。</span>
+          <span>SPECIMEN NO. 04-B</span>
+        </figcaption>
+      </figure>
+      <div class="grid-2">
+        <div class="note-box">
+          <h3>① 必设 2 个强辨识度视觉锚点</h3>
+          <p>例如“左耳银杏玉坠 + 墨绿色盘扣立领”，并在每一集的分镜提示词模板里写死这两个英文短语。即便远景镜头脸部只有 30 像素，观众也能一眼认出主角。</p>
+        </div>
+        <div class="note-box wax">
+          <h3>② 禁止模糊材质词，改用物理织物名</h3>
+          <p>不要写 “beautiful traditional dress”，改写为 <code>matte woven linen inner robe, deep pine jacquard outer coat with subtle bronze embroidery</code>，面料反光立刻统一。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plate V -->
+    <section class="plate" id="p-world">
+      <div class="plate-kicker">PLATE V · ARCHITECTURE &amp; DISTRIBUTION VERIFICATION</div>
+      <h2>五、核心场景母库复用策略与动漫/短剧渠道正规核验</h2>
+      <p>一部 60 集漫剧其实 80% 的剧情都发生在 5–8 个固定核心场景里（主角居所、宗门大殿、悬崖秘境、繁华长街、反派密室）。最省算力的做法是先用 Midjourney / FLUX 生成这 8 个场景的<strong>「全景定场图 + 日景/夜景/雨景三套光照版本」</strong>存入共享场景母库，全剧用图生图或局部重绘插入角色，既省 60% 抽卡成本，又让整部剧的建筑透视严丝合缝。</p>
+      <p>当作品准备进入多平台连载、漫剧发行或跨品类 IP 联动（如小说改漫剧、漫剧衍生短剧与写真设定集）时，团队往往需要调研不同垂直领域的平台定位与正规入口。面向成年人受众的短剧、AI 短剧、动漫、漫画、小说及 AI 创作平台信息查询，可通过 <a class="ink-link" href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科</a> 这类公开品牌资料索引快速核对各平台属性与官方网址，减少误入仿冒镜像站或定位错配带来的运营风险。</p>
+      <div class="note-box" style="margin-top:14px;">
+        <strong>📌 团队交接提示：</strong>在把项目外包给分镜师或后期团队时，把「角色三视图 + 8 个场景母图 + 60-30-10 色卡 + 禁用元素清单」打包成一个 <code>ArtBible_v1</code> 文件夹，同时把合作宣发渠道的官方资料核验记录（可对照 <a class="ink-link" href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科</a> 的公开条目核实渠道定位）附在宣发手册末尾，整季协作返工率可压降 70%。
+      </div>
+    </section>
+
+    <!-- Plate VI: FAQ -->
+    <section class="plate" id="p-faq">
+      <div class="plate-kicker">PLATE VI · ART DIRECTOR Q&amp;A</div>
+      <h2>六、漫剧与奇幻短剧美术资产高频 8 问</h2>
+      <details class="qa" open>
+        <summary>1. 做 60 集 AI 漫剧，前期花 3 天建美术圣经会不会太慢？</summary>
+        <p>磨刀不误砍柴工。跳过美术圣经直接开工的团队，往往在第 12 集发现画风散乱被迫整批重画，反而多浪费 10 天以上；前期锁定三视图和场景母库后，第 10 集以后每天能稳定量产 4–5 集。</p>
+      </details>
+      <details class="qa">
+        <summary>2. FLUX.1 练角色 LoRA 时，服装和脸要不要分开练？</summary>
+        <p>如果主角整季只穿 1–2 套核心服装，合在一起练最省心且不容易串色；如果需要频繁换装（现代都市剧/宫斗剧），训练集中至少准备 4 套以上不同衣服的照片，只在打标时保留脸部触发词，换装灵活度才会高。</p>
+      </details>
+      <details class="qa">
+        <summary>3. 为什么同一套提示词，白天和夜景画风差异巨大？</summary>
+        <p>因为夜景提示词容易触发模型底层的“霓虹赛博”或“欧美暗黑”先验权重。古风夜景务必显式写上 <code>warm paper lantern glow, moonlight blue rim, traditional ink shadow</code>，并用负向词排除 <code>neon, modern streetlamp</code>。</p>
+      </details>
+      <details class="qa">
+        <summary>4. 双人同框镜头最容易脸部融合（串脸），怎么破？</summary>
+        <p>ComfyUI 里直接用 Regional Prompter（区域提示词）把画面左右切分，分别绑定男主与女主 LoRA；或者先生成场景+单人，再用 Inpainting 局部重绘放入第二名角色，串脸率直接清零。</p>
+      </details>
+      <details class="qa">
+        <summary>5. 漫画线条粗细在不同镜头里忽粗忽细怎么办？</summary>
+        <p>所有关键帧出图后统一过一遍轻度 <code>Image-to-Image (Denoise 0.18–0.24)</code> 的固定画风模型或统一 LUT 调色层，就能把线条粗细和纸面颗粒感拉齐。</p>
+      </details>
+      <details class="qa">
+        <summary>6. 武器、法宝、令牌这类小道具怎么保持连续性？</summary>
+        <p>单独生成白底道具特写图，进入视频或重绘阶段用 IP-Adapter / 主体参考图喂给模型，避免靠文字反复碰运气描述复杂器物。</p>
+      </details>
+      <details class="qa">
+        <summary>7. 竖屏 9:16 和横屏 16:9 的构图资产能共用吗？</summary>
+        <p>核心场景母图建议先出 16:9 超清横版（2560×1440），竖屏漫剧直接居中或推拉裁切取景，既能保留手机竖屏冲击力，后期做 YouTube 横版合集也不必重画背景。</p>
+      </details>
+      <details class="qa">
+        <summary>8. 团队只有 2 个人，怎么精简美术资产库？</summary>
+        <p>精简到“2 名主角三视图 + 4 个核心场景母图 + 1 套固定色卡提示词前缀”，1 天内就能建完投入日更，等首周数据跑起来再逐步扩充配角与新地图。</p>
+      </details>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p><strong>博物手稿图鉴 · AI 漫剧与古风奇幻短剧视觉资产工程手册</strong></p>
+  <p style="margin-top:6px;">世界观设定 · 60-30-10 色卡规范 · 跨集服化道一致性标准 · 公开行业目录参考：<a class="ink-link" href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科</a></p>
+</footer>
+
+<script>
+(function(){
+  var worlds = {
+    xianxia: { cn: '东方新国风仙侠', pal: '松烟青绿(#1B3A2D) / 宣纸素白(#EFEAE0) / 朱砂鎏金(#A74230)', en: 'mist-shrouded ancient Chinese mountain pavilion, traditional timber architecture, celadon and pine palette, volumetric dawn mist' },
+    wuxia:   { cn: '晚明暗黑武侠',   pal: '湿石炭灰(#2A2D2E) / 旧木暗棕(#4A3525) / 血釉朱砂(#9E2A2B)', en: 'rainy late-Ming timber courtyard inn, wet slate tiles, flickering warm lantern reflections, restrained iron and vermilion palette' },
+    cyber:   { cn: '东方赛博悬疑',   pal: '深渊靛黑(#101824) / 湿青霓虹(#1B8A9C) / 琥珀街灯(#D9822B)', en: 'rain-slicked neo-Asian megacity alley, layered steel balconies, teal-and-amber cinematic reflections, atmospheric haze' },
+    gothic:  { cn: '维多利亚蒸汽奇幻', pal: '煤烟石板(#262B30) / 黄铜古金(#B38642) / 琥珀浓雾(#C47A33)', en: 'Victorian brass clockwork observatory, arched stonework, amber gaslamp glow through thick river fog' }
+  };
+  var roles = {
+    lead_f:    { cn: '清冷女剑修', anchor: '左耳白玉银杏坠 + 银丝盘扣束袖', en: 'composed young woman swordsman, ivory silk inner robe with deep pine embroidered outer coat, silver-threaded cuffs, single white jade ear pendant' },
+    lead_m:    { cn: '腹黑世子/掌门', anchor: '暗金云纹护肩 + 玄铁腰牌', en: 'sharp-featured young nobleman, matte obsidian jacquard robe, subtle antique-gold cloud-pattern shoulder guard, iron waist token' },
+    villain:   { cn: '妖冶反派祭司', anchor: '青铜镂空发冠 + 暗绛红长纱', en: 'charismatic mysterious antagonist priest, layered crimson sheer silk mantle, intricate oxidized bronze hair ornament' },
+    detective: { cn: '末世悬疑主角', anchor: '磨损黄铜怀表链 + 立领炭灰长风衣', en: 'weathered investigator in structured charcoal wool trench coat, brushed brass pocket-watch chain, calm piercing gaze' }
+  };
+  var styles = {
+    donghua: { cn: '2.5D精品国漫厚涂', en: 'high-craft 2.5D Chinese donghua aesthetic, refined painterly shading, crisp facial linework, cinematic rim lighting' },
+    cel:     { cn: '日式赛璐璐平涂',   en: 'clean theatrical anime cel-shading, sharp shadow edges, expressive eyes, cohesive color key' },
+    ink:     { cn: '新中式岩彩水墨',   en: 'mineral pigment rock-color illustration with ink-wash gradients, subtle gold leaf accents, museum paper grain' },
+    film:    { cn: '电影实拍质感',     en: '35mm anamorphic live-action drama still, natural skin pores, tactile fabric weave, subtle film grain' }
+  };
+
+  function render(){
+    var w = worlds[document.getElementById('g-world').value] || worlds.xianxia;
+    var r = roles[document.getElementById('g-role').value] || roles.lead_f;
+    var s = styles[document.getElementById('g-style').value] || styles.donghua;
+    var name = (document.getElementById('g-name').value || 'CHARACTER_01').trim();
+
+    var text =
+      '【视觉圣经档案卡 · VISUAL BIBLE SPECIMEN】\n' +
+      '• 角色代号：' + name + '（' + r.cn + '）\n' +
+      '• 世界观基底：' + w.cn + '\n' +
+      '• 60-30-10 色卡：' + w.pal + '\n' +
+      '• 跨集锁死锚点：' + r.anchor + '（每集提示词必保留）\n' +
+      '• 渲染技法：' + s.cn + '\n' +
+      '--------------------------------------------------\n' +
+      '【可直接粘贴的英文锁死前缀 Prompt】\n' +
+      r.en + ', ' + w.en + ', ' + s.en + ', consistent face and outfit across frames --ar 9:16';
+    document.getElementById('bible-out').textContent = text;
+  }
+
+  ['g-world','g-role','g-style','g-name'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('change', render);
+    el.addEventListener('input', render);
+  });
+  render();
+
+  document.getElementById('copy-bible').addEventListener('click', function(){
+    var btn = this;
+    var txt = document.getElementById('bible-out').textContent || '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){
+        var old = btn.textContent; btn.textContent = '已复制设定卡 ✓';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
